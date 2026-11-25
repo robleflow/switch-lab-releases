@@ -1,0 +1,974 @@
+[
+  {
+    "id": "open",
+    "name": "Abrir aplicación",
+    "group": "Sistema",
+    "icon": "apps",
+    "type": "action",
+    "action": {
+      "kind": "open",
+      "path": ""
+    },
+    "description": "Abre una aplicación, archivo, carpeta o enlace en esta PC. Los argumentos opcionales se pasan al programa."
+  },
+  {
+    "id": "web",
+    "name": "Abrir sitio web",
+    "group": "Sistema",
+    "icon": "web",
+    "type": "action",
+    "action": {
+      "kind": "open",
+      "path": "https://"
+    },
+    "description": "Abre una aplicación, archivo, carpeta o enlace en esta PC. Los argumentos opcionales se pasan al programa."
+  },
+  {
+    "id": "hotkey",
+    "name": "Shortcut / atajo de teclado",
+    "group": "General",
+    "icon": "keyboard",
+    "type": "action",
+    "action": {
+      "kind": "hotkey",
+      "keys": "ctrl+s"
+    },
+    "description": "Envía la combinación de teclas a la aplicación que tenga el foco en la PC. El mismo atajo puede hacer algo distinto en cada programa."
+  },
+  {
+    "id": "text",
+    "name": "Pegar texto",
+    "group": "Sistema",
+    "icon": "text",
+    "type": "action",
+    "action": {
+      "kind": "text",
+      "text": ""
+    },
+    "description": "Copia el texto configurado y lo pega en el campo que tenga el foco en la PC, como una entrada de portapapeles preparada."
+  },
+  {
+    "id": "command",
+    "name": "Ejecutar comando",
+    "group": "Sistema",
+    "icon": "command",
+    "type": "action",
+    "action": {
+      "kind": "command",
+      "command": ""
+    },
+    "description": "Ejecuta un comando o script de Windows en esta PC con los permisos del usuario que inició Switch Lab."
+  },
+  {
+    "id": "obs-custom",
+    "name": "Solicitud personalizada OBS",
+    "group": "Personalizado",
+    "icon": "obs",
+    "type": "action",
+    "action": {
+      "kind": "obs",
+      "request": "GetVersion",
+      "data": {}
+    },
+    "description": "Envía una solicitud personalizada de obs-websocket a OBS. Es una opción avanzada; normalmente puedes usar una acción específica de la biblioteca."
+  },
+  {
+    "id": "obs-parameter",
+    "name": "Control de parámetro OBS",
+    "group": "Personalizado",
+    "icon": "mixer",
+    "type": "knob",
+    "action": {
+      "kind": "obs",
+      "request": "SetInputVolume",
+      "data": {
+        "inputName": "Mic/Aux",
+        "inputVolumeMul": "$fraction"
+      }
+    },
+    "description": "Envía una solicitud personalizada de obs-websocket a OBS. Es una opción avanzada; normalmente puedes usar una acción específica de la biblioteca."
+  },
+  {
+    "id": "volume",
+    "name": "Volumen principal",
+    "group": "Audio",
+    "icon": "volume",
+    "type": "knob",
+    "action": {
+      "kind": "volume",
+      "target": "master"
+    },
+    "description": "Ajusta el volumen de la salida, micrófono o aplicación de Windows seleccionada. Un knob permite cambiarlo de forma gradual."
+  },
+  {
+    "id": "set-volume",
+    "name": "Fijar volumen",
+    "group": "Audio",
+    "icon": "volume",
+    "type": "action",
+    "action": {
+      "kind": "volume",
+      "target": "master",
+      "value": 50
+    },
+    "description": "Ajusta el volumen de la salida, micrófono o aplicación de Windows seleccionada. Un knob permite cambiarlo de forma gradual."
+  },
+  {
+    "id": "microphone",
+    "name": "Volumen del micrófono",
+    "group": "Audio",
+    "icon": "mic",
+    "type": "knob",
+    "action": {
+      "kind": "volume",
+      "target": "microphone"
+    },
+    "description": "Ajusta el volumen de la salida, micrófono o aplicación de Windows seleccionada. Un knob permite cambiarlo de forma gradual."
+  },
+  {
+    "id": "mute",
+    "name": "Silenciar salida",
+    "group": "Audio",
+    "icon": "mute",
+    "type": "action",
+    "action": {
+      "kind": "mute",
+      "target": "master"
+    },
+    "description": "Alterna el silencio de la salida, micrófono o aplicación de Windows seleccionada."
+  },
+  {
+    "id": "mic-mute",
+    "name": "Silenciar micrófono",
+    "group": "Audio",
+    "icon": "mic",
+    "type": "action",
+    "action": {
+      "kind": "mute",
+      "target": "microphone"
+    },
+    "description": "Silencia o reactiva la entrada de audio elegida para las aplicaciones que la usan, como Discord. Puede ser el micrófono predeterminado o una entrada de tu interfaz. No cambia el audio de tus audífonos o altavoces ni el botón de mute de Discord."
+  },
+  {
+    "id": "play",
+    "name": "Reproducir / pausar",
+    "group": "Audio",
+    "icon": "play",
+    "type": "action",
+    "action": {
+      "kind": "media",
+      "key": "playpause"
+    },
+    "description": "Envía una tecla multimedia de Windows. Puede controlar el reproductor activo o el volumen general, según el comando elegido."
+  },
+  {
+    "id": "spotify-launch",
+    "name": "Abrir Spotify",
+    "group": "Spotify",
+    "icon": "play",
+    "type": "action",
+    "action": {
+      "kind": "media",
+      "key": "launch",
+      "target": "spotify"
+    },
+    "description": "Controla Spotify para Windows en esta PC: abrir la app o enviar el comando de reproducción elegido. Puede usarse en Multi Action. Requiere Spotify instalado; no controla el reproductor web."
+  },
+  {
+    "id": "spotify-toggle",
+    "name": "Spotify: reproducir / pausar",
+    "group": "Spotify",
+    "icon": "play",
+    "type": "action",
+    "action": {
+      "kind": "media",
+      "key": "playpause",
+      "target": "spotify"
+    },
+    "description": "Controla Spotify para Windows en esta PC: abrir la app o enviar el comando de reproducción elegido. Puede usarse en Multi Action. Requiere Spotify instalado; no controla el reproductor web."
+  },
+  {
+    "id": "spotify-play",
+    "name": "Spotify: reproducir",
+    "group": "Spotify",
+    "icon": "play",
+    "type": "action",
+    "action": {
+      "kind": "media",
+      "key": "play",
+      "target": "spotify"
+    },
+    "description": "Controla Spotify para Windows en esta PC: abrir la app o enviar el comando de reproducción elegido. Puede usarse en Multi Action. Requiere Spotify instalado; no controla el reproductor web."
+  },
+  {
+    "id": "spotify-pause",
+    "name": "Spotify: pausar",
+    "group": "Spotify",
+    "icon": "pause",
+    "type": "action",
+    "action": {
+      "kind": "media",
+      "key": "pause",
+      "target": "spotify"
+    },
+    "description": "Controla Spotify para Windows en esta PC: abrir la app o enviar el comando de reproducción elegido. Puede usarse en Multi Action. Requiere Spotify instalado; no controla el reproductor web."
+  },
+  {
+    "id": "spotify-next",
+    "name": "Spotify: siguiente",
+    "group": "Spotify",
+    "icon": "skip",
+    "type": "action",
+    "action": {
+      "kind": "media",
+      "key": "nexttrack",
+      "target": "spotify"
+    },
+    "description": "Controla Spotify para Windows en esta PC: abrir la app o enviar el comando de reproducción elegido. Puede usarse en Multi Action. Requiere Spotify instalado; no controla el reproductor web."
+  },
+  {
+    "id": "spotify-previous",
+    "name": "Spotify: anterior",
+    "group": "Spotify",
+    "icon": "previous",
+    "type": "action",
+    "action": {
+      "kind": "media",
+      "key": "prevtrack",
+      "target": "spotify"
+    },
+    "description": "Controla Spotify para Windows en esta PC: abrir la app o enviar el comando de reproducción elegido. Puede usarse en Multi Action. Requiere Spotify instalado; no controla el reproductor web."
+  },
+  {
+    "id": "spotify-volume",
+    "name": "Volumen de Spotify",
+    "group": "Spotify",
+    "icon": "volume",
+    "type": "knob",
+    "action": {
+      "kind": "volume",
+      "target": "Spotify.exe"
+    },
+    "description": "Ajusta el volumen de la salida, micrófono o aplicación de Windows seleccionada. Un knob permite cambiarlo de forma gradual."
+  },
+  {
+    "id": "sound",
+    "name": "Reproducir sonido",
+    "group": "Audio",
+    "icon": "waveform",
+    "type": "action",
+    "action": {
+      "kind": "sound",
+      "path": "",
+      "route": "windows",
+      "volume": 80,
+      "device": "",
+      "scene": ""
+    },
+    "description": "Reproduce el archivo de audio de esta PC en la salida de Windows elegida. Un toque reproduce; otro lo detiene. El estado y el tiempo aparecen en la tecla, con los colores del tema. Para el stream, OBS debe capturar esa salida o el audio de Switch Lab."
+  },
+  {
+    "id": "sound-stop",
+    "name": "Detener todos los sonidos",
+    "group": "Audio",
+    "icon": "sound-stop",
+    "type": "action",
+    "action": {
+      "kind": "sound_stop"
+    },
+    "description": "Detiene inmediatamente todos los efectos de sonido reproducidos por Switch Lab en Windows, incluidos bucles, sonidos superpuestos, pausados y fundidos. No silencia el micrófono ni detiene Spotify, juegos o fuentes de OBS. También puedes usarlo dentro de Multi Action."
+  },
+  {
+    "id": "timer",
+    "name": "Temporizador",
+    "group": "Productividad",
+    "icon": "pause",
+    "type": "action",
+    "action": {
+      "kind": "timer",
+      "seconds": 30
+    },
+    "description": "Cuenta hacia atrás desde la duración configurada hasta 0:00. La tecla muestra únicamente el tiempo restante en grande. Un toque inicia, pausa o continúa. Doble toque rápido reinicia y detiene al inicio. Mantén presionado o haz clic derecho para abrir los controles. La PC mantiene la cuenta aunque cierres el panel."
+  },
+  {
+    "id": "stopwatch",
+    "name": "Cronómetro",
+    "group": "Productividad",
+    "icon": "pause",
+    "type": "action",
+    "action": {
+      "kind": "timer",
+      "seconds": 0,
+      "mode": "stopwatch"
+    },
+    "description": "Cuenta hacia arriba desde cero, sin duración límite. La tecla muestra el tiempo transcurrido en grande. Un toque inicia, pausa o continúa. Doble toque rápido reinicia y detiene al inicio. Mantén presionado o haz clic derecho para abrir los controles. La PC mantiene la cuenta aunque cierres el panel."
+  },
+  {
+    "id": "save",
+    "name": "Guardar",
+    "group": "Photoshop",
+    "icon": "save",
+    "type": "action",
+    "action": {
+      "kind": "hotkey",
+      "keys": "ctrl+s"
+    },
+    "description": "Envía la combinación de teclas a la aplicación que tenga el foco en la PC. El mismo atajo puede hacer algo distinto en cada programa."
+  },
+  {
+    "id": "brush",
+    "name": "Pincel",
+    "group": "Photoshop",
+    "icon": "brush",
+    "type": "action",
+    "action": {
+      "kind": "hotkey",
+      "keys": "b"
+    },
+    "description": "Envía la combinación de teclas a la aplicación que tenga el foco en la PC. El mismo atajo puede hacer algo distinto en cada programa."
+  },
+  {
+    "id": "eraser",
+    "name": "Borrador",
+    "group": "Photoshop",
+    "icon": "eraser",
+    "type": "action",
+    "action": {
+      "kind": "hotkey",
+      "keys": "e"
+    },
+    "description": "Envía la combinación de teclas a la aplicación que tenga el foco en la PC. El mismo atajo puede hacer algo distinto en cada programa."
+  },
+  {
+    "id": "opacity",
+    "name": "Opacidad de capa",
+    "group": "Photoshop",
+    "icon": "opacity",
+    "type": "knob",
+    "action": {
+      "kind": "ps_opacity"
+    },
+    "description": "Cambia la opacidad de la capa activa de Photoshop. Requiere Photoshop abierto, un documento y una capa editable."
+  },
+  {
+    "id": "set-opacity",
+    "name": "Fijar opacidad de capa",
+    "group": "Photoshop",
+    "icon": "opacity",
+    "type": "action",
+    "action": {
+      "kind": "ps_opacity",
+      "value": 100
+    },
+    "description": "Cambia la opacidad de la capa activa de Photoshop. Requiere Photoshop abierto, un documento y una capa editable."
+  },
+  {
+    "id": "ps-transform",
+    "name": "Transformar (Ctrl+T)",
+    "group": "Photoshop",
+    "icon": "photoshop",
+    "type": "action",
+    "action": {
+      "kind": "hotkey",
+      "keys": "ctrl+t"
+    },
+    "description": "Envía la combinación de teclas a la aplicación que tenga el foco en la PC. El mismo atajo puede hacer algo distinto en cada programa."
+  },
+  {
+    "id": "ps-blend",
+    "name": "Modo de fusión de capa",
+    "group": "Photoshop",
+    "icon": "layers",
+    "type": "action",
+    "action": {
+      "kind": "ps_blend",
+      "mode": "NORMAL"
+    },
+    "description": "Cambia el modo de fusión de la capa activa de Photoshop. Un knob permite recorrer los modos disponibles."
+  },
+  {
+    "id": "ps-blend-knob",
+    "name": "Recorrer modos de fusión",
+    "group": "Photoshop",
+    "icon": "layers",
+    "type": "knob",
+    "action": {
+      "kind": "ps_blend"
+    },
+    "description": "Cambia el modo de fusión de la capa activa de Photoshop. Un knob permite recorrer los modos disponibles."
+  },
+  {
+    "id": "capcut-import",
+    "name": "Importar multimedia (atajo)",
+    "group": "CapCut",
+    "icon": "files",
+    "type": "action",
+    "action": {
+      "kind": "hotkey",
+      "keys": ""
+    },
+    "description": "Envía la combinación de teclas a la aplicación que tenga el foco en la PC. El mismo atajo puede hacer algo distinto en cada programa."
+  },
+  {
+    "id": "capcut-timeline",
+    "name": "Control del timeline",
+    "group": "CapCut",
+    "icon": "previous",
+    "type": "knob",
+    "action": {
+      "kind": "knob_keys",
+      "up": "right",
+      "down": "left"
+    },
+    "description": "Convierte los movimientos del knob en los atajos de subir y bajar configurados. Actúa sobre la aplicación que tenga el foco en la PC."
+  },
+  {
+    "id": "brightness",
+    "name": "Brillo de pantalla",
+    "group": "Sistema",
+    "icon": "desktop",
+    "type": "knob",
+    "action": {
+      "kind": "system",
+      "operation": "brightness"
+    },
+    "description": "Ajusta el brillo de una pantalla compatible con el control WMI de Windows."
+  },
+  {
+    "id": "set-brightness",
+    "name": "Fijar brillo de pantalla",
+    "group": "Sistema",
+    "icon": "desktop",
+    "type": "action",
+    "action": {
+      "kind": "system",
+      "operation": "brightness",
+      "value": 100
+    },
+    "description": "Ajusta el brillo de una pantalla compatible con el control WMI de Windows."
+  },
+  {
+    "id": "lock",
+    "name": "Bloquear PC",
+    "group": "Sistema",
+    "icon": "lock",
+    "type": "action",
+    "action": {
+      "kind": "system",
+      "operation": "lock"
+    },
+    "description": "Bloquea la sesión actual de Windows. Tendrás que desbloquearla desde la PC."
+  },
+  {
+    "id": "knob-keys",
+    "name": "Knob por shortcuts",
+    "group": "General",
+    "icon": "keyboard",
+    "type": "knob",
+    "action": {
+      "kind": "knob_keys",
+      "up": "",
+      "down": ""
+    },
+    "description": "Convierte los movimientos del knob en los atajos de subir y bajar configurados. Actúa sobre la aplicación que tenga el foco en la PC."
+  },
+  {
+    "id": "http-control",
+    "name": "Control por webhook",
+    "group": "Personalizado",
+    "icon": "web",
+    "type": "knob",
+    "action": {
+      "kind": "http",
+      "url": "",
+      "method": "POST"
+    },
+    "description": "Envía una petición HTTP a la dirección configurada para activar un servicio o una automatización."
+  },
+  {
+    "id": "macro",
+    "name": "Multi Action",
+    "group": "Multi Action",
+    "icon": "macro",
+    "type": "action",
+    "action": {
+      "kind": "macro",
+      "steps": []
+    },
+    "description": "Ejecuta varios pasos en orden con una sola pulsación. Puedes combinar apps, Spotify, OBS, luces y pausas. Si un paso falla, se detiene la secuencia."
+  },
+  {
+    "id": "webhook",
+    "name": "Webhook HTTP",
+    "group": "Personalizado",
+    "icon": "web",
+    "type": "action",
+    "action": {
+      "kind": "http",
+      "url": "",
+      "method": "POST"
+    },
+    "description": "Envía una petición HTTP a la dirección configurada para activar un servicio o una automatización."
+  },
+  {
+    "id": "directory",
+    "name": "Directorio de Windows",
+    "group": "Navegación",
+    "icon": "files",
+    "type": "explorer",
+    "description": "Muestra el contenido de una carpeta de esta PC en las teclas. Permite abrir archivos, entrar en subcarpetas, pasar páginas y regresar."
+  },
+  {
+    "id": "mixer",
+    "name": "Mezclador de Windows",
+    "group": "Audio",
+    "icon": "mixer",
+    "type": "mixer_browser",
+    "description": "Muestra las aplicaciones con audio de Windows para ajustar el volumen y silencio de cada una por separado. Se actualiza con las aplicaciones disponibles."
+  },
+  {
+    "id": "profile",
+    "name": "Cambiar perfil",
+    "group": "Navegación",
+    "icon": "profile",
+    "type": "profile",
+    "description": "Abre el perfil seleccionado de Switch Lab y sus páginas de botones."
+  },
+  {
+    "id": "record",
+    "name": "Grabar / detener",
+    "group": "OBS Studio",
+    "icon": "record",
+    "type": "action",
+    "action": {
+      "kind": "obs_control",
+      "control": "record",
+      "mode": "toggle"
+    },
+    "description": "Inicia, detiene o alterna la grabación de OBS según el modo elegido. No inicia una transmisión."
+  },
+  {
+    "id": "stream",
+    "name": "Transmitir / detener",
+    "group": "OBS Studio",
+    "icon": "live",
+    "type": "action",
+    "action": {
+      "kind": "obs_control",
+      "control": "stream",
+      "mode": "toggle"
+    },
+    "description": "Inicia, detiene o alterna la transmisión en directo de OBS según el modo elegido."
+  },
+  {
+    "id": "obs-pause",
+    "name": "Pausar grabación",
+    "group": "OBS Studio",
+    "icon": "pause",
+    "type": "action",
+    "action": {
+      "kind": "obs_control",
+      "control": "pause",
+      "mode": "toggle"
+    },
+    "description": "Pausa o reanuda la grabación actual de OBS, sin crear un archivo nuevo. Requiere un formato de grabación compatible con pausa."
+  },
+  {
+    "id": "obs-virtual",
+    "name": "Cámara virtual",
+    "group": "OBS Studio",
+    "icon": "camera",
+    "type": "action",
+    "action": {
+      "kind": "obs_control",
+      "control": "virtual_camera",
+      "mode": "toggle"
+    },
+    "description": "Activa o desactiva la cámara virtual de OBS para usar su imagen en otras aplicaciones."
+  },
+  {
+    "id": "obs-replay",
+    "name": "Replay buffer",
+    "group": "OBS Studio",
+    "icon": "previous",
+    "type": "action",
+    "action": {
+      "kind": "obs_control",
+      "control": "replay_buffer",
+      "mode": "toggle"
+    },
+    "description": "Inicia o detiene la memoria de repetición de OBS: conserva los últimos segundos para poder guardarlos después."
+  },
+  {
+    "id": "obs-replay-save",
+    "name": "Guardar replay",
+    "group": "OBS Studio",
+    "icon": "save",
+    "type": "action",
+    "action": {
+      "kind": "obs_control",
+      "control": "replay_save"
+    },
+    "description": "Guarda los últimos segundos que conserva el replay buffer. El buffer debe estar iniciado y configurado en OBS."
+  },
+  {
+    "id": "obs-collection",
+    "name": "Colección de escenas",
+    "group": "OBS Studio",
+    "icon": "layers",
+    "type": "action",
+    "action": {
+      "kind": "obs_control",
+      "control": "scene_collection"
+    },
+    "description": "Cambia el conjunto completo de escenas y fuentes de OBS. Por ejemplo: una colección para juegos y otra para trabajo. No elige una escena individual. Si solo usas una colección, este botón es opcional."
+  },
+  {
+    "id": "obs-profile",
+    "name": "Perfil de OBS",
+    "group": "OBS Studio",
+    "icon": "profile",
+    "type": "action",
+    "action": {
+      "kind": "obs_control",
+      "control": "profile"
+    },
+    "description": "Cambia el perfil de ajustes de OBS: salida, transmisión y grabación. Las escenas y fuentes pertenecen a las colecciones de escenas."
+  },
+  {
+    "id": "scene",
+    "name": "Cambiar escena",
+    "group": "OBS Studio",
+    "icon": "scene",
+    "type": "action",
+    "action": {
+      "kind": "obs_control",
+      "control": "scene"
+    },
+    "description": "Selecciona una escena. Con modo estudio la prepara en Vista previa; sin modo estudio cambia la escena al aire. Para emitir la previa, pulsa después Transición."
+  },
+  {
+    "id": "obs-visibility",
+    "name": "Visibilidad de fuente",
+    "group": "OBS Studio",
+    "icon": "camera",
+    "type": "action",
+    "action": {
+      "kind": "obs_control",
+      "control": "visibility",
+      "mode": "toggle"
+    },
+    "description": "Muestra, oculta o alterna una fuente concreta dentro de la escena seleccionada. Por ejemplo: ocultar la cámara sin cambiar de escena."
+  },
+  {
+    "id": "obs-mic",
+    "name": "Audio de OBS",
+    "group": "OBS Studio",
+    "icon": "mixer",
+    "type": "action",
+    "action": {
+      "kind": "obs_control",
+      "control": "audio",
+      "mode": "mute"
+    },
+    "description": "Controla una fuente del mezclador de OBS: silenciar, fijar su volumen o ajustarlo. No cambia el volumen general de Windows."
+  },
+  {
+    "id": "obs-volume",
+    "name": "Volumen de fuente OBS",
+    "group": "OBS Studio",
+    "icon": "volume",
+    "type": "knob",
+    "action": {
+      "kind": "obs_control",
+      "control": "audio",
+      "mode": "set"
+    },
+    "description": "Controla una fuente del mezclador de OBS: silenciar, fijar su volumen o ajustarlo. No cambia el volumen general de Windows."
+  },
+  {
+    "id": "obs-media",
+    "name": "Control multimedia de OBS",
+    "group": "OBS Studio",
+    "icon": "play",
+    "type": "action",
+    "action": {
+      "kind": "obs_control",
+      "control": "media",
+      "mode": "toggle"
+    },
+    "description": "Controla la reproducción de una fuente multimedia de OBS: reproducir, pausar, detener o reiniciar, según el modo elegido."
+  },
+  {
+    "id": "obs-studio",
+    "name": "Modo estudio",
+    "group": "OBS Studio",
+    "icon": "desktop",
+    "type": "action",
+    "action": {
+      "kind": "obs_control",
+      "control": "studio",
+      "mode": "toggle"
+    },
+    "description": "Activa o desactiva el modo estudio: separa Vista previa de Programa, que es lo que sale al aire."
+  },
+  {
+    "id": "obs-transition",
+    "name": "Transición",
+    "group": "OBS Studio",
+    "icon": "transition",
+    "type": "action",
+    "action": {
+      "kind": "obs_control",
+      "control": "transition",
+      "mode": "trigger"
+    },
+    "description": "Pasa la Vista previa actual a Programa usando la transición seleccionada. También puede limitarse a seleccionar una transición sin ejecutarla."
+  },
+  {
+    "id": "obs-filter",
+    "name": "Filtro de fuente",
+    "group": "OBS Studio",
+    "icon": "settings",
+    "type": "action",
+    "action": {
+      "kind": "obs_control",
+      "control": "filter",
+      "mode": "toggle"
+    },
+    "description": "Activa o desactiva un filtro existente de una fuente de OBS. El filtro se crea previamente en OBS."
+  },
+  {
+    "id": "obs-screenshot",
+    "name": "Captura de OBS",
+    "group": "OBS Studio",
+    "icon": "camera",
+    "type": "action",
+    "action": {
+      "kind": "obs_control",
+      "control": "screenshot"
+    },
+    "description": "Guarda en esta PC una captura PNG de la fuente o escena seleccionada."
+  },
+  {
+    "id": "obs-scene-transition",
+    "name": "Escena con transición",
+    "group": "OBS Studio",
+    "icon": "scene",
+    "type": "action",
+    "action": {
+      "kind": "obs_control",
+      "control": "scene_transition"
+    },
+    "description": "Selecciona una escena y la manda al aire con la transición y duración elegidas en una sola pulsación. En modo estudio prepara la escena en previa y ejecuta la transición inmediatamente; no espera otra pulsación."
+  },
+  {
+    "id": "obs-chapter",
+    "name": "Marcador de capítulo",
+    "group": "OBS Studio",
+    "icon": "record",
+    "type": "action",
+    "action": {
+      "kind": "obs_control",
+      "control": "chapter"
+    },
+    "description": "Añade un marcador de capítulo a la grabación actual. Requiere una versión y un formato compatibles en OBS."
+  },
+  {
+    "id": "home-light",
+    "name": "Luz · encender / apagar",
+    "group": "Casa",
+    "icon": "bulb",
+    "type": "action",
+    "action": {
+      "kind": "home",
+      "control": "light",
+      "mode": "toggle"
+    },
+    "description": "Funciona como un switch: consulta el estado de la luz y permite encenderla o apagarla."
+  },
+  {
+    "id": "home-color",
+    "name": "Luz · color predeterminado",
+    "group": "Casa",
+    "icon": "brush",
+    "type": "action",
+    "action": {
+      "kind": "home",
+      "control": "light",
+      "mode": "color",
+      "color": "#a855f7"
+    },
+    "description": "Enciende la luz seleccionada con el color configurado. Para combinar colores distintos en varias luces, crea un preset de iluminación."
+  },
+  {
+    "id": "home-brightness",
+    "name": "Brillo de una luz",
+    "group": "Casa",
+    "icon": "brightness",
+    "type": "knob",
+    "action": {
+      "kind": "home",
+      "control": "brightness",
+      "mode": "on"
+    },
+    "description": "Ajusta el brillo de la luz seleccionada mediante un knob. La PC consulta su estado real."
+  },
+  {
+    "id": "home-weather",
+    "name": "Clima de mi ciudad",
+    "group": "Casa",
+    "icon": "weather",
+    "type": "action",
+    "action": {
+      "kind": "home",
+      "control": "weather",
+      "mode": "on"
+    },
+    "description": "Muestra la ciudad y el dato meteorológico elegido. Es un widget de consulta: no ejecuta acciones al tocarlo y necesita Internet en la PC."
+  },
+  {
+    "id": "home-preset",
+    "name": "Preset de iluminación",
+    "group": "Casa",
+    "icon": "layers",
+    "type": "action",
+    "action": {
+      "kind": "home",
+      "control": "preset"
+    },
+    "description": "Aplica una combinación de colores y brillos a varias luces con una sola pulsación. Cada luz puede tener un color distinto."
+  },
+  {
+    "id": "home-live",
+    "name": "Control en vivo de una luz",
+    "group": "Casa",
+    "icon": "bulb",
+    "type": "action",
+    "action": {
+      "kind": "home",
+      "control": "live"
+    },
+    "description": "Abre una tarjeta para cambiar al instante el encendido, brillo y color de una luz, sin modificar los presets guardados."
+  },
+  {
+    "id": "twitch-subscribers",
+    "name": "Chat solo para suscriptores",
+    "group": "Twitch",
+    "icon": "twitch",
+    "type": "action",
+    "action": {
+      "kind": "twitch",
+      "control": "subscribers"
+    },
+    "description": "Activa o desactiva el chat restringido a suscriptores. Usa tu cuenta vinculada en Ajustes > Twitch y actúa sobre tu propio canal."
+  },
+  {
+    "id": "twitch-followers",
+    "name": "Chat solo para seguidores",
+    "group": "Twitch",
+    "icon": "twitch",
+    "type": "action",
+    "action": {
+      "kind": "twitch",
+      "control": "followers"
+    },
+    "description": "Limita el chat a seguidores con la antigüedad configurada. Usa tu cuenta vinculada en Ajustes > Twitch y actúa sobre tu propio canal."
+  },
+  {
+    "id": "twitch-slow",
+    "name": "Modo lento del chat",
+    "group": "Twitch",
+    "icon": "twitch",
+    "type": "action",
+    "action": {
+      "kind": "twitch",
+      "control": "slow"
+    },
+    "description": "Limita la frecuencia con la que una persona puede escribir en el chat. Usa tu cuenta vinculada en Ajustes > Twitch y actúa sobre tu propio canal."
+  },
+  {
+    "id": "twitch-emotes",
+    "name": "Chat solo emotes",
+    "group": "Twitch",
+    "icon": "twitch",
+    "type": "action",
+    "action": {
+      "kind": "twitch",
+      "control": "emotes"
+    },
+    "description": "Activa o desactiva el chat donde solo se permiten emotes. Usa tu cuenta vinculada en Ajustes > Twitch y actúa sobre tu propio canal."
+  },
+  {
+    "id": "twitch-message",
+    "name": "Enviar mensaje al chat",
+    "group": "Twitch",
+    "icon": "twitch",
+    "type": "action",
+    "action": {
+      "kind": "twitch",
+      "control": "message"
+    },
+    "description": "Envía el mensaje configurado como tu usuario. En un chat compartido también puede llegar a los otros canales de la sesión. Usa tu cuenta vinculada en Ajustes > Twitch y actúa sobre tu propio canal."
+  },
+  {
+    "id": "twitch-clip",
+    "name": "Crear clip de Twitch",
+    "group": "Twitch",
+    "icon": "twitch",
+    "type": "action",
+    "action": {
+      "kind": "twitch",
+      "control": "clip"
+    },
+    "description": "Solicita un clip del directo actual. Twitch lo procesa después; requiere directo y clips habilitados. Usa tu cuenta vinculada en Ajustes > Twitch y actúa sobre tu propio canal."
+  },
+  {
+    "id": "twitch-marker",
+    "name": "Marcador de Twitch",
+    "group": "Twitch",
+    "icon": "twitch",
+    "type": "action",
+    "action": {
+      "kind": "twitch",
+      "control": "marker"
+    },
+    "description": "Añade un marcador al directo para localizar ese momento al editar. Requiere un directo con almacenamiento de VOD compatible. Usa tu cuenta vinculada en Ajustes > Twitch y actúa sobre tu propio canal."
+  },
+  {
+    "id": "twitch-title",
+    "name": "Cambiar título del stream",
+    "group": "Twitch",
+    "icon": "twitch",
+    "type": "action",
+    "action": {
+      "kind": "twitch",
+      "control": "title"
+    },
+    "description": "Sustituye el título de tu transmisión por el texto configurado. Usa tu cuenta vinculada en Ajustes > Twitch y actúa sobre tu propio canal."
+  },
+  {
+    "id": "twitch-category",
+    "name": "Cambiar categoría del stream",
+    "group": "Twitch",
+    "icon": "twitch",
+    "type": "action",
+    "action": {
+      "kind": "twitch",
+      "control": "category"
+    },
+    "description": "Cambia la categoría de tu transmisión por la seleccionada. Usa tu cuenta vinculada en Ajustes > Twitch y actúa sobre tu propio canal."
+  },
+  {
+    "id": "twitch-viewers",
+    "name": "Espectadores de Twitch",
+    "group": "Twitch",
+    "icon": "twitch",
+    "type": "action",
+    "action": {
+      "kind": "twitch",
+      "control": "viewers"
+    },
+    "description": "Muestra el número de espectadores o Offline. Es de solo lectura y se actualiza cada 30 segundos desde la PC. Usa tu cuenta vinculada en Ajustes > Twitch y actúa sobre tu propio canal."
+  }
+]
